@@ -8,6 +8,7 @@ export const authenticateUser = async (req, res, next) => {
   }
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET)
+    // Kontrollera att den som loggar in är en användare som existerar i databasen
     const user = await User.findById(decoded.userId)
     if (!user) {
       return res.status(401).json({ success: false, message: "User not found" })

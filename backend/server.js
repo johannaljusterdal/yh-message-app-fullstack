@@ -130,6 +130,7 @@ app.get("/messages", async (req, res) => {
       .limit(20)
       .populate("user", "username")
       .exec()
+  // Här kan vem som helst se alla meddelandet, oavsett om de är en användare eller inte. Det är en säkerhetsrisk då det kan leda till att obehöriga får tillgång till meddelanden som de inte borde se. Endast inloggade användare ska kunna se meddelanden.
     res.json(messages)
   } catch (error) {
     res.status(500).json({ message: "Could not fetch messages" })
@@ -168,6 +169,7 @@ app.patch("/messages/:id", authenticateUser, async (req, res) => {
 app.delete("/messages/:id", async (req, res) => {
   if (!isValidId(req.params.id)) return res.status(400).json({ error: "Invalid message ID" })
   try {
+// Här kan vem som helst ta bort en meddelande, oavsett vem som har skrivit det. Det är en säkerhetsrisk som måste åtgärdas innan appen går live. Endast den som har skrivit meddelandet ska kunna ta bort det.
     const message = await Message.findById(req.params.id)
     if (!message) return res.status(404).json({ error: "Message not found" })
     await message.deleteOne()
