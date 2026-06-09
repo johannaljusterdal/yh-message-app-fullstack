@@ -8,11 +8,11 @@ export const authenticateUser = async (req, res, next) => {
   }
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET)
-    // Kontrollera att den som loggar in är en användare som existerar i databasen
-    const user = await User.findById(decoded.userId)
+  const user = await User.findById(decoded.userId)
     if (!user) {
       return res.status(401).json({ success: false, message: "User not found" })
     }
+  // Här vill vi inte berätta att användare inte finns för att inte ge bort information till en potentiell angripare. Det är bättre att bara säga att token är ogiltig, oavsett om det är för att token är felaktig eller för att användaren inte finns.
     req.user = user
     next()
   } catch (err) {

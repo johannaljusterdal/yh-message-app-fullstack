@@ -15,6 +15,7 @@ if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is not set in .env")
 
 const PORT = process.env.PORT || "3000"
 const app = express()
+//Här behöver det finns en begränsning för data som skickas till servern, så att inte någon kan skicka en jättestor mängd data som kraschar servern. Det kan göras med hjälp av express.json() och ange en max storlek på datan som får skickas.
 app.use(helmet())
 app.use(cors({
   origin: "*",
