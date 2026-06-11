@@ -17,8 +17,17 @@ const PORT = process.env.PORT || "3000"
 const app = express()
 //Här behöver det finns en begränsning för data som skickas till servern, så att inte någon kan skicka en jättestor mängd data som kraschar servern. Det kan göras med hjälp av express.json() och ange en max storlek på datan som får skickas.
 app.use(helmet())
+const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS
+  ? process.env.CORS_ALLOWED_ORIGINS.split(",").map(origin => origin.trim()).filter(Boolean)
+  : ["http://localhost:3000", "http://localhost:5173"])
+
 app.use(cors({
-  origin: "*",
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true)
+    }
+    return callback(new Error("Not allowed by CORS"))
+  },
 }))
 app.use(express.json())
 
